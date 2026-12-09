@@ -185,6 +185,53 @@
   .tx i{display:block;font-style:normal;font-size:13px;color:var(--ink2);line-height:1.45;margin-top:2px}
   .tx .only{font-size:16px;font-weight:800}
 
+  /* ---------- 조작부 확대 사진 + 버튼 라벨 ---------- */
+  .shotcap{
+    margin:18px 0 0;font-size:13px;color:var(--muted);font-weight:700;
+    display:flex;align-items:center;gap:7px;letter-spacing:-.01em
+  }
+  .shotcap::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--accent);flex:none}
+  .shot{margin:8px 0 0}
+  .shotbox{
+    position:relative;overflow:hidden;border-radius:18px;background:#17140F;
+    box-shadow:0 8px 24px -18px rgba(60,40,20,.65)
+  }
+  .shotbox>img{display:block;width:100%;height:auto}
+  .leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .leads line{stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .leads .ln-out{stroke:rgba(18,14,10,.5);stroke-width:5}
+  .leads .ln-in{stroke:#fff;stroke-width:2}
+  .dot{
+    position:absolute;width:13px;height:13px;border-radius:50%;
+    background:#D4763A;border:2.5px solid #fff;transform:translate(-50%,-50%);
+    box-shadow:0 0 0 1.5px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.45)
+  }
+  .ring{
+    position:absolute;border:2.5px solid #E0894A;border-radius:50%;
+    background:rgba(224,137,74,.16);transform:translate(-50%,-50%);
+    box-shadow:0 0 0 1.5px rgba(255,255,255,.6)
+  }
+  .tag{
+    position:absolute;transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:5px;
+    background:rgba(24,20,16,.9);color:#fff;
+    font-size:clamp(10px,3.02vw,13px);font-weight:800;line-height:1;letter-spacing:-.01em;
+    padding:5px 9px 5px 5px;border-radius:999px;white-space:nowrap;
+    border:1px solid rgba(255,255,255,.26);
+    box-shadow:0 3px 10px rgba(0,0,0,.4)
+  }
+  .tag.anch-r{transform:translate(-100%,-50%)}
+  .tag em{
+    font-style:normal;display:grid;place-items:center;flex:none;
+    width:16px;height:16px;border-radius:50%;background:#D4763A;
+    font-size:9.5px;font-weight:900;letter-spacing:0
+  }
+  .tag.hot{background:#B4551B;border-color:rgba(255,255,255,.5)}
+  .tag.hot em{background:#fff;color:#8E3F0F}
+  .shotnote{
+    margin:9px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;text-align:center
+  }
+
   /* warnings */
   .warn{
     background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:18px;
@@ -263,6 +310,7 @@
       floors: "2층 보배하우스 · 3층 보배스테이 공용 안내",
       floorsShort: "2F · 3F 공용",
       all: "전체 보기",
+      shotcap: "사진의 번호 순서대로 누르면 됩니다",
       steps: "사용 순서",
       buttons: "버튼 한눈에 보기",
       quick: "가장 많이 쓰는 두 가지",
@@ -273,6 +321,7 @@
       floors: "Shared guide — 2F BOBAE HOUSE & 3F BOBAE STAY",
       floorsShort: "2F · 3F shared",
       all: "All",
+      shotcap: "Just press them in the numbered order",
       steps: "How to use",
       buttons: "Buttons at a glance",
       quick: "The two courses you will use most",
@@ -283,6 +332,7 @@
       floors: "2楼 BOBAE HOUSE · 3楼 BOBAE STAY 通用指南",
       floorsShort: "2·3楼通用",
       all: "全部",
+      shotcap: "按照片上的编号顺序按键即可",
       steps: "使用方法",
       buttons: "按键一览",
       quick: "最常用的两种模式",
@@ -293,6 +343,7 @@
       floors: "2樓 BOBAE HOUSE · 3樓 BOBAE STAY 共用指南",
       floorsShort: "2·3樓共用",
       all: "全部",
+      shotcap: "按照片上的編號順序按鍵即可",
       steps: "使用步驟",
       buttons: "按鍵一覽",
       quick: "最常用的兩種模式",
@@ -303,6 +354,7 @@
       floors: "2F BOBAE HOUSE・3F BOBAE STAY 共用ガイド",
       floorsShort: "2F・3F 共用",
       all: "すべて",
+      shotcap: "写真の番号の順に押すだけです",
       steps: "使い方",
       buttons: "ボタン一覧",
       quick: "よく使う2つのコース",
@@ -337,6 +389,27 @@
         zhCN: "加热、解冻、煮面，一个旋钮就够了。",
         zhTW: "加熱、解凍、煮麵，一個旋鈕就夠了。",
         ja: "温め・解凍・ラーメンまで、ダイヤルひとつで。"
+      },
+      panel: {
+        img: "images/microwave-panel.jpg",
+        size: [912, 1200],
+        alt: {
+          ko: "전자레인지 조작부를 크게 확대한 사진 — 버튼 위치 안내",
+          en: "Close-up of the microwave control panel with button labels",
+          zhCN: "微波炉操作面板放大图 — 按键位置说明",
+          zhTW: "微波爐操作面板放大圖 — 按鍵位置說明",
+          ja: "電子レンジ操作パネルの拡大写真 — ボタンの位置案内"
+        },
+        pins: [
+          { n: 1, dots: [[65, 37.3]], lab: [46, 37.3], anch: "r",
+            t: { ko: "시간", en: "Time", zhCN: "时间", zhTW: "時間", ja: "時間" } },
+          { n: 2, dots: [[58, 47.8]], lab: [46, 47.8], anch: "r",
+            t: { ko: "자동요리", en: "Auto cook", zhCN: "自动菜单", zhTW: "自動菜單", ja: "自動調理" } },
+          { n: 3, ring: [69, 68.5, 20, 17], line: [[59, 68.5]], lab: [46, 68.5], anch: "r",
+            t: { ko: "누르면 시작", en: "Press to start", zhCN: "按下开始", zhTW: "按下開始", ja: "押して開始" } },
+          { n: 4, dots: [[73.5, 85.5]], lab: [46, 91], anch: "r",
+            t: { ko: "멈춤·취소", en: "Stop / Cancel", zhCN: "停止·取消", zhTW: "停止·取消", ja: "停止・取り消し" } }
+        ]
       },
       steps: [
         {
@@ -472,6 +545,27 @@
         zhCN: "从洗涤到烘干一次完成，转动旋钮即可。",
         zhTW: "從洗滌到烘乾一次完成，轉動旋鈕即可。",
         ja: "洗濯から乾燥まで一度に。ダイヤルを回すだけ。"
+      },
+      panel: {
+        img: "images/washer-panel.jpg",
+        size: [1200, 688],
+        alt: {
+          ko: "세탁건조기 조작부를 크게 확대한 사진 — 버튼 위치 안내",
+          en: "Close-up of the washer-dryer control panel with button labels",
+          zhCN: "洗烘一体机操作面板放大图 — 按键位置说明",
+          zhTW: "洗脫烘衣機操作面板放大圖 — 按鍵位置說明",
+          ja: "洗濯乾燥機操作パネルの拡大写真 — ボタンの位置案内"
+        },
+        pins: [
+          { n: 1, dots: [[93.3, 55.5]], lab: [87, 12], anch: "c",
+            t: { ko: "전원", en: "Power", zhCN: "电源", zhTW: "電源", ja: "電源" } },
+          { n: 2, dots: [[20.3, 38.5]], lab: [12.5, 12], anch: "c", hot: true,
+            t: { ko: "표준", en: "Standard", zhCN: "标准", zhTW: "標準", ja: "標準" } },
+          { n: 3, dots: [[38.6, 38.5]], lab: [42, 12], anch: "c", hot: true,
+            t: { ko: "세탁+건조", en: "Wash+Dry", zhCN: "洗涤+烘干", zhTW: "洗滌+烘乾", ja: "洗濯+乾燥" } },
+          { n: 4, dots: [[65.5, 55.5]], lab: [65, 85], anch: "c",
+            t: { ko: "시작", en: "Start", zhCN: "开始", zhTW: "開始", ja: "スタート" } }
+        ]
       },
       steps: [
         {
@@ -665,6 +759,34 @@
         zhTW: "雙頭電磁爐，兩個爐頭可分別開關、分別調節。",
         ja: "2口IH。コンロごとに別々にオン・調整します。"
       },
+      panel: {
+        img: "images/induction-panel.jpg",
+        size: [1200, 609],
+        alt: {
+          ko: "인덕션 조작부를 크게 확대한 사진 — 버튼 위치 안내",
+          en: "Close-up of the induction hob control panel with button labels",
+          zhCN: "电磁炉操作面板放大图 — 按键位置说明",
+          zhTW: "電磁爐操作面板放大圖 — 按鍵位置說明",
+          ja: "IHクッキングヒーター操作部の拡大写真 — ボタンの位置案内"
+        },
+        note: {
+          ko: "왼쪽·오른쪽 화구 버튼 위치는 똑같아요. 쓰실 화구 쪽 버튼을 누르세요.",
+          en: "The left and right burners have the same buttons — use the ones on your side.",
+          zhCN: "左右炉头的按键位置相同，请按您使用的那个炉头。",
+          zhTW: "左右爐頭的按鍵位置相同，請按您使用的那个爐頭。",
+          ja: "左右のコンロはボタンの位置が同じです。使う側のボタンを押してください。"
+        },
+        pins: [
+          { n: 1, dots: [[88.2, 54]], lab: [83.5, 16], anch: "c",
+            t: { ko: "전원", en: "Power", zhCN: "电源", zhTW: "電源", ja: "電源" } },
+          { n: 2, dots: [[78.5, 54]], lab: [58, 16], anch: "c",
+            t: { ko: "파워 W", en: "Power W", zhCN: "功率 W", zhTW: "功率 W", ja: "火力 W" } },
+          { n: 3, dots: [[35.5, 54.5], [69.2, 54.5]], lab: [52, 72], anch: "c",
+            t: { ko: "화력 +/−", en: "Heat +/−", zhCN: "火力 +/−", zhTW: "火力 +/−", ja: "火力 +/−" } },
+          { n: 4, dots: [[15.2, 54]], lab: [12, 16], anch: "c",
+            t: { ko: "타이머", en: "Timer", zhCN: "定时", zhTW: "定時", ja: "タイマー" } }
+        ]
+      },
       steps: [
         {
           ko: "인덕션 전용 냄비(바닥에 자석이 붙는 것)를 화구 가운데에 올립니다.",
@@ -824,6 +946,43 @@
     }
   }
 
+  function renderPanel(it) {
+    var p = it.panel;
+    if (!p) return "";
+    var lines = [], marks = [], tags = [];
+    p.pins.forEach(function (pin) {
+      var ends = pin.line || pin.dots || [];
+      ends.forEach(function (e) {
+        var xy = 'x1="' + pin.lab[0] + '" y1="' + pin.lab[1] +
+                 '" x2="' + e[0] + '" y2="' + e[1] + '"';
+        lines.push('<line class="ln-out" ' + xy + '/>');
+        lines.push('<line class="ln-in" ' + xy + '/>');
+      });
+      if (pin.ring) {
+        var r = pin.ring;
+        marks.push('<span class="ring" style="left:' + r[0] + '%;top:' + r[1] +
+          '%;width:' + r[2] + '%;height:' + r[3] + '%"></span>');
+      }
+      (pin.dots || []).forEach(function (d) {
+        marks.push('<span class="dot" style="left:' + d[0] + '%;top:' + d[1] + '%"></span>');
+      });
+      tags.push('<span class="tag' + (pin.anch === "r" ? " anch-r" : "") + (pin.hot ? " hot" : "") +
+        '" style="left:' + pin.lab[0] + '%;top:' + pin.lab[1] + '%"><em>' + pin.n + '</em>' +
+        esc(pick(pin.t, lang)) + '</span>');
+    });
+    var h = '<figure class="shot">';
+    h += '<div class="shotbox" style="aspect-ratio:' + p.size[0] + '/' + p.size[1] + '">';
+    h += '<img src="' + p.img + '" alt="' + esc(pick(p.alt, lang)) +
+      '" loading="lazy" decoding="async">';
+    h += '<svg class="leads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      lines.join("") + '</svg>';
+    h += marks.join("") + tags.join("");
+    h += '</div>';
+    if (p.note) h += '<figcaption class="shotnote">' + esc(pick(p.note, lang)) + '</figcaption>';
+    h += '</figure>';
+    return h;
+  }
+
   function renderItem(it) {
     var u = UI[lang];
     var h = '<article class="card" id="' + it.id + '">';
@@ -837,6 +996,9 @@
     h += "<h2>" + esc(pick(it.title, lang)) + "</h2>";
     h += '<span class="model">' + esc(pick(it.tag, lang)) + "</span>";
     h += '<p class="lede">' + esc(pick(it.lede, lang)) + "</p>";
+
+    /* 조작부 확대 + 버튼 라벨 */
+    if (it.panel) h += '<p class="shotcap">' + esc(u.shotcap) + "</p>" + renderPanel(it);
 
     /* 사용 순서 */
     h += "<h3>" + esc(u.steps) + "</h3><ol class=\"steps\">";
