@@ -228,6 +228,10 @@
   }
   .tag.hot{background:#B4551B;border-color:rgba(255,255,255,.5)}
   .tag.hot em{background:#fff;color:#8E3F0F}
+  @media (max-width:345px){
+    .tag{padding:4px 7px 4px 4px;gap:4px;font-size:9.5px;letter-spacing:-.03em}
+    .tag em{width:14px;height:14px;font-size:8.5px}
+  }
   .shotnote{
     margin:9px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;text-align:center
   }
@@ -557,11 +561,11 @@
           ja: "洗濯乾燥機操作パネルの拡大写真 — ボタンの位置案内"
         },
         pins: [
-          { n: 1, dots: [[93.3, 55.5]], lab: [87, 12], anch: "c",
+          { n: 1, dots: [[93.3, 55.5]], lab: [85.5, 12], anch: "c",
             t: { ko: "전원", en: "Power", zhCN: "电源", zhTW: "電源", ja: "電源" } },
-          { n: 2, dots: [[20.3, 38.5]], lab: [12.5, 12], anch: "c", hot: true,
+          { n: 2, dots: [[20.3, 38.5]], lab: [14.5, 12], anch: "c", hot: true,
             t: { ko: "표준", en: "Standard", zhCN: "标准", zhTW: "標準", ja: "標準" } },
-          { n: 3, dots: [[38.6, 38.5]], lab: [42, 12], anch: "c", hot: true,
+          { n: 3, dots: [[38.6, 38.5]], lab: [45, 12], anch: "c", hot: true,
             t: { ko: "세탁+건조", en: "Wash+Dry", zhCN: "洗涤+烘干", zhTW: "洗滌+烘乾", ja: "洗濯+乾燥" } },
           { n: 4, dots: [[65.5, 55.5]], lab: [65, 85], anch: "c",
             t: { ko: "시작", en: "Start", zhCN: "开始", zhTW: "開始", ja: "スタート" } }
@@ -779,11 +783,11 @@
         pins: [
           { n: 1, dots: [[88.2, 54]], lab: [83.5, 16], anch: "c",
             t: { ko: "전원", en: "Power", zhCN: "电源", zhTW: "電源", ja: "電源" } },
-          { n: 2, dots: [[78.5, 54]], lab: [58, 16], anch: "c",
+          { n: 2, dots: [[78.5, 54]], lab: [54, 16], anch: "c",
             t: { ko: "파워 W", en: "Power W", zhCN: "功率 W", zhTW: "功率 W", ja: "火力 W" } },
-          { n: 3, dots: [[35.5, 54.5], [69.2, 54.5]], lab: [52, 72], anch: "c",
+          { n: 3, dots: [[35.5, 54.5], [69.2, 54.5]], lab: [52, 76], anch: "c",
             t: { ko: "화력 +/−", en: "Heat +/−", zhCN: "火力 +/−", zhTW: "火力 +/−", ja: "火力 +/−" } },
-          { n: 4, dots: [[15.2, 54]], lab: [12, 16], anch: "c",
+          { n: 4, dots: [[15.2, 54]], lab: [14.5, 16], anch: "c",
             t: { ko: "타이머", en: "Timer", zhCN: "定时", zhTW: "定時", ja: "タイマー" } }
         ]
       },
