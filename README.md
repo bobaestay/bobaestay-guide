@@ -22,7 +22,6 @@ bobaestay-guide/
 ```
 
 (`preview/` 는 로컬 확인용 스크린샷이라 저장소에는 올리지 않습니다. `.gitignore` 처리)
-```
 
 ## 이미지 교체
 
