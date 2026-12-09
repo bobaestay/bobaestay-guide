@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EE">
+<title>보배스테이 · 가전제품 안내 | BOBAE STAY · Appliance Guide</title>
+<meta name="description" content="2층 보배하우스 · 3층 보배스테이 공용 가전제품 사용 안내 — 전자레인지 · 세탁건조기 · 인덕션 / 5개 언어">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C2925'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial' font-size='34' font-weight='700' fill='%23F7EFE4' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ivory:#FBF6EE;
+    --paper:#FFFFFF;
+    --ink:#221F1B;
+    --ink2:#57504A;
+    --muted:#8C8178;
+    --line:#EBE0D2;
+    --accent:#B5713F;
+    --accent-deep:#8E5228;
+    --accent-soft:#F8EADA;
+    --charcoal:#2C2925;
+    --warn-bg:#FDF2EA;
+    --warn-line:#F1D8C4;
+    --warn-ink:#8A4A26;
+    --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,"Liberation Sans","Noto Sans","Noto Sans KR","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","PingFang SC","PingFang TC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans CJK TC","Noto Sans CJK JP",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.6;
+    word-break:normal;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  /* 한국어는 단어 중간에서 끊기지 않게, 일본어·중국어는 정상 줄바꿈 */
+  body:lang(ko){word-break:keep-all}
+  body:lang(ja),body:lang(zh-CN),body:lang(zh-TW),body:lang(zh){word-break:normal;line-break:strict}
+  img{max-width:100%}
+  button{font-family:inherit}
+
+  /* ---------- sticky header ---------- */
+  .top{
+    position:sticky;top:0;z-index:30;
+    background:rgba(251,246,238,.93);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
+  }
+  .top-in{max-width:760px;margin:0 auto;padding:9px 16px 0}
+  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .mark{
+    width:32px;height:32px;border-radius:10px;background:var(--charcoal);
+    color:#F7EFE4;display:grid;place-items:center;font-weight:800;font-size:15px;
+    flex:none;letter-spacing:.01em
+  }
+  .bname{line-height:1.15;min-width:0}
+  .bname b{display:block;font-size:15.5px;letter-spacing:-.01em;font-weight:800;white-space:nowrap}
+  .bname small{display:block;font-size:9.5px;letter-spacing:.16em;color:var(--muted);font-weight:700}
+
+  .langs{display:flex;gap:3px;background:#F1E7DA;border-radius:11px;padding:3px;flex:none}
+  .langs button{
+    border:0;background:transparent;color:#6C6157;font-size:12.5px;font-weight:700;
+    padding:5px 7px;border-radius:8px;line-height:1.2;letter-spacing:-.01em;cursor:pointer;
+    transition:background .15s,color .15s
+  }
+  .langs button[aria-pressed="true"]{background:var(--charcoal);color:#FBF6EE}
+
+  .floors{
+    display:flex;align-items:center;gap:6px;
+    font-size:11.5px;color:var(--ink2);letter-spacing:-.01em;
+    margin:6px 0 7px;line-height:1.35
+  }
+  .floors .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+
+  .tabs{
+    display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
+    padding:0 16px 9px;margin:0 auto;max-width:760px;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch
+  }
+  .tabs button{scroll-snap-align:center}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{
+    flex:none;border:1px solid var(--line);background:#fff;color:var(--ink2);
+    font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;
+    white-space:nowrap;transition:.15s
+  }
+  .tabs button[aria-current="true"]{
+    background:var(--charcoal);border-color:var(--charcoal);color:#FBF6EE
+  }
+
+  /* ---------- page ---------- */
+  main{max-width:760px;margin:0 auto;padding:16px 14px 6px}
+  .card{
+    background:var(--paper);border-radius:24px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(70,50,30,.05),0 18px 40px -30px rgba(70,50,30,.45);
+    margin:0 0 18px;scroll-margin-top:112px
+  }
+  .media{background:#F1EAE0;position:relative}
+  .media img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .media .num{
+    position:absolute;left:14px;top:14px;
+    background:rgba(44,41,37,.82);color:#FBF6EE;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    font-size:11px;font-weight:800;letter-spacing:.14em;
+    padding:5px 10px;border-radius:999px
+  }
+  .body{padding:18px 18px 8px}
+  .kicker{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800;text-transform:uppercase}
+  h2{margin:3px 0 0;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+  .model{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--ink2);
+    background:#F4EDE4;border:1px solid var(--line);padding:3px 9px;border-radius:7px;letter-spacing:.02em}
+  .lede{margin:10px 0 0;font-size:15px;color:var(--ink2);line-height:1.55;min-width:0}
+
+  h3{
+    display:flex;align-items:center;gap:8px;
+    margin:22px 0 4px;font-size:14px;font-weight:800;letter-spacing:.01em;color:var(--ink)
+  }
+  h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent);flex:none}
+
+  /* steps */
+  ol.steps{list-style:none;margin:6px 0 0;padding:0}
+  ol.steps li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+  ol.steps li:first-child{border-top:0}
+  ol.steps .n{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);
+    font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:2px
+  }
+  ol.steps p{margin:0;font-size:16px;line-height:1.5;min-width:0;flex:1 1 auto}
+  code{
+    font-family:inherit;font-weight:800;font-size:.95em;color:var(--ink);
+    background:#F4EDE4;border:1px solid #E7D9C8;border-radius:6px;padding:1px 6px;
+    display:inline-block;line-height:1.45;max-width:100%;white-space:normal;overflow-wrap:anywhere
+  }
+
+  /* quick start (washer) */
+  .quick{margin:14px 0 2px;display:grid;gap:10px}
+  .qcard{
+    position:relative;border-radius:18px;padding:15px 15px 13px;
+    background:linear-gradient(180deg,#FCF1E4 0%,#F9E7D5 100%);
+    border:1px solid #F0D6BF
+  }
+  .qcard.hi2{background:linear-gradient(180deg,#F3F1E8 0%,#E9EEE4 100%);border-color:#D9DFCB}
+  .qbadge{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+    background:#fff;color:var(--accent-deep);border:1px solid #EFD7C1;
+    padding:3px 9px;border-radius:999px
+  }
+  .qcard.hi2 .qbadge{color:#4C6142;border-color:#D5DEC7}
+  .qname{margin:9px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .qname span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .qdesc{margin:6px 0 0;font-size:14px;color:var(--ink2);line-height:1.5;min-width:0}
+  .qflow{
+    margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:800;color:var(--charcoal)
+  }
+  .qflow i{font-style:normal;color:var(--muted);font-weight:700}
+  .qflow b{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:7px;padding:2px 7px;font-weight:800}
+
+  /* button rows */
+  .grp{margin-top:16px}
+  .grp h4{
+    margin:0 0 2px;font-size:11.5px;font-weight:800;color:var(--muted);
+    letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:7px
+  }
+  .brow{
+    display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;
+    gap:0 11px;padding:10px 0;border-top:1px solid var(--line)
+  }
+  .brow:first-of-type{border-top:0}
+  .left{display:flex;align-items:center;gap:6px;padding-top:1px}
+  .pos{
+    flex:none;width:18px;height:18px;border-radius:50%;background:#F1E7DA;color:#6E6257;
+    font-size:10.5px;font-weight:800;display:grid;place-items:center
+  }
+  .k{
+    display:inline-block;font-size:13.5px;font-weight:800;color:var(--ink);
+    background:#F6EFE6;border:1px solid #E9DBC9;border-radius:8px;padding:4px 8px;
+    line-height:1.3;white-space:nowrap
+  }
+  .tx{min-width:0;padding-top:1px}
+  .tx b{display:block;font-size:16px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+  .tx i{display:block;font-style:normal;font-size:13px;color:var(--ink2);line-height:1.45;margin-top:2px}
+  .tx .only{font-size:16px;font-weight:800}
+
+  /* warnings */
+  .warn{
+    background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:18px;
+    padding:14px 15px 12px;margin:20px 0 18px
+  }
+  .warn h5{
+    margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--warn-ink);
+    display:flex;align-items:center;gap:7px
+  }
+  .warn h5 .ic{
+    width:19px;height:19px;border-radius:50%;background:var(--warn-ink);color:#fff;
+    font-size:12px;font-weight:800;display:grid;place-items:center;flex:none
+  }
+  .warn ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .warn li{position:relative;padding-left:13px;font-size:14px;line-height:1.5;color:#6D3E22}
+  .warn li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:#D08C5C}
+
+  /* footer */
+  footer{
+    max-width:760px;margin:0 auto;padding:6px 20px 34px;
+    color:var(--muted);font-size:12px;line-height:1.6;text-align:center
+  }
+  footer .fname{font-weight:800;color:var(--ink2);letter-spacing:.02em}
+
+  @media (min-width:520px){
+    .media img{aspect-ratio:16/10;max-height:340px}
+    h2{font-size:27px}
+    .body{padding:20px 22px 10px}
+  }
+  @media print{
+    .top,.tabs{position:static}
+    .card{box-shadow:none;border:1px solid var(--line);break-inside:avoid}
+    body{background:#fff}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brandrow">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">B</div>
+        <div class="bname">
+          <b>보배스테이</b>
+          <small>BOBAE STAY</small>
+        </div>
+      </div>
+      <div class="langs" id="langs" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="ko" aria-pressed="true" aria-label="한국어">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" data-lang="zhCN" aria-pressed="false" aria-label="简体中文">简体</button>
+        <button type="button" data-lang="zhTW" aria-pressed="false" aria-label="繁體中文">繁體</button>
+        <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JA</button>
+      </div>
+    </div>
+    <div class="floors" id="floors"><span class="dot" aria-hidden="true"></span><span></span></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Appliances"></nav>
+</header>
+
+<main id="app"></main>
+
+<footer id="foot"></footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     1. 화면 문구 (UI)
+     ============================================================ */
+  var UI = {
+    ko: {
+      floors: "2층 보배하우스 · 3층 보배스테이 공용 안내",
+      floorsShort: "2F · 3F 공용",
+      all: "전체 보기",
+      steps: "사용 순서",
+      buttons: "버튼 한눈에 보기",
+      quick: "가장 많이 쓰는 두 가지",
+      warn: "꼭 지켜주세요",
+      contact: "보배하우스 · 보배스테이 — 문의는 예약하신 앱 메시지로 주세요."
+    },
+    en: {
+      floors: "Shared guide — 2F BOBAE HOUSE & 3F BOBAE STAY",
+      floorsShort: "2F · 3F shared",
+      all: "All",
+      steps: "How to use",
+      buttons: "Buttons at a glance",
+      quick: "The two courses you will use most",
+      warn: "Please note",
+      contact: "BOBAE HOUSE · BOBAE STAY — Questions? Message us in your booking app."
+    },
+    zhCN: {
+      floors: "2楼 BOBAE HOUSE · 3楼 BOBAE STAY 通用指南",
+      floorsShort: "2·3楼通用",
+      all: "全部",
+      steps: "使用方法",
+      buttons: "按键一览",
+      quick: "最常用的两种模式",
+      warn: "请注意",
+      contact: "BOBAE HOUSE · BOBAE STAY — 如有疑问，请通过预订平台的聊天联系我们。"
+    },
+    zhTW: {
+      floors: "2樓 BOBAE HOUSE · 3樓 BOBAE STAY 共用指南",
+      floorsShort: "2·3樓共用",
+      all: "全部",
+      steps: "使用步驟",
+      buttons: "按鍵一覽",
+      quick: "最常用的兩種模式",
+      warn: "請注意",
+      contact: "BOBAE HOUSE · BOBAE STAY — 如有疑問，請透過訂房平台的訊息與我們聯絡。"
+    },
+    ja: {
+      floors: "2F BOBAE HOUSE・3F BOBAE STAY 共用ガイド",
+      floorsShort: "2F・3F 共用",
+      all: "すべて",
+      steps: "使い方",
+      buttons: "ボタン一覧",
+      quick: "よく使う2つのコース",
+      warn: "ご注意ください",
+      contact: "BOBAE HOUSE · BOBAE STAY — ご不明な点は予約アプリのメッセージからご連絡ください。"
+    }
+  };
+
+  /* ============================================================
+     2. 기기 데이터 — 한국어 원문(k) + 언어별 번역(t)·설명(n)
+     ============================================================ */
+  var ITEMS = [
+    /* ---------------- 1. 전자레인지 ---------------- */
+    {
+      id: "microwave",
+      num: "01",
+      img: "images/microwave.jpg",
+      imgPos: "50% 50%",
+      kicker: "CUCKOO",
+      title: { ko: "전자레인지", en: "Microwave", zhCN: "微波炉", zhTW: "微波爐", ja: "電子レンジ" },
+      tag: { ko: "쿠쿠 CUCKOO", en: "CUCKOO", zhCN: "CUCKOO", zhTW: "CUCKOO", ja: "CUCKOO" },
+      alt: {
+        ko: "쿠쿠 전자레인지 본체와 버튼 패널",
+        en: "CUCKOO microwave with its control panel",
+        zhCN: "CUCKOO 微波炉与操作面板",
+        zhTW: "CUCKOO 微波爐與操作面板",
+        ja: "CUCKOO電子レンジ本体と操作パネル"
+      },
+      lede: {
+        ko: "데우기·해동·라면까지 다이얼 하나로.",
+        en: "Warm up, defrost, even ramen — with one dial.",
+        zhCN: "加热、解冻、煮面，一个旋钮就够了。",
+        zhTW: "加熱、解凍、煮麵，一個旋鈕就夠了。",
+        ja: "温め・解凍・ラーメンまで、ダイヤルひとつで。"
+      },
+      steps: [
+        {
+          ko: "문을 열고 음식을 담은 용기를 넣은 뒤 문을 닫습니다.",
+          en: "Open the door, put the food in, and close it.",
+          zhCN: "打开炉门，放入食物后关好炉门。",
+          zhTW: "打開爐門，放入食物後關好爐門。",
+          ja: "扉を開けて食品を入れ、扉を閉めます。"
+        },
+        {
+          ko: "`5분`·`1분`·`10초` 를 눌러 시간을 맞춥니다. 다이얼을 돌려도 됩니다.",
+          en: "Press `5분` (5 min), `1분` (1 min) or `10초` (10 sec) to set the time — or just turn the dial.",
+          zhCN: "按 `5分`、`1分`、`10秒` 设定时间，也可以转动旋钮。",
+          zhTW: "按 `5分`、`1分`、`10秒` 設定時間，也可以轉動旋鈕。",
+          ja: "`5分`・`1分`・`10秒` を押して時間を設定します。ダイヤルを回してもかまいません。"
+        },
+        {
+          ko: "다이얼을 누르면 바로 시작됩니다. 누를 때마다 30초씩 늘어납니다.",
+          en: "Press the dial to start — each press adds another 30 seconds.",
+          zhCN: "按下旋钮立即开始，每按一次增加 30 秒。",
+          zhTW: "按下旋鈕立即開始，每按一次增加 30 秒。",
+          ja: "ダイヤルを押すとすぐにスタートします。押すたびに30秒追加されます。"
+        },
+        {
+          ko: "멈추려면 `정지/취소` 를 한 번, 처음부터 취소하려면 두 번 누릅니다.",
+          en: "Press `정지/취소` once to pause, twice to cancel.",
+          zhCN: "中途停止按一次 `停止/取消`，要取消则按两次。",
+          zhTW: "中途停止按一次 `停止/取消`，要取消則按兩次。",
+          ja: "途中で止めるときは `停止/取消` を1回、取り消すときは2回押します。"
+        }
+      ],
+      groups: [
+        {
+          name: { ko: "시간", en: "Time", zhCN: "时间", zhTW: "時間", ja: "時間" },
+          rows: [
+            { k: "5분", t: { en: "+5 min", zhCN: "5分钟", zhTW: "5分鐘", ja: "5分" },
+              n: { ko: "한 번에 5분 더", en: "+5 minutes at a time", zhCN: "每按一次加5分钟", zhTW: "每按一次加5分鐘", ja: "1回で5分追加" } },
+            { k: "1분", t: { en: "+1 min", zhCN: "1分钟", zhTW: "1分鐘", ja: "1分" },
+              n: { ko: "한 번에 1분 더", en: "+1 minute at a time", zhCN: "每按一次加1分钟", zhTW: "每按一次加1分鐘", ja: "1回で1分追加" } },
+            { k: "10초", t: { en: "+10 sec", zhCN: "10秒", zhTW: "10秒", ja: "10秒" },
+              n: { ko: "잠깐 데울 때", en: "For a quick warm-up", zhCN: "短时间加热时", zhTW: "短時間加熱時", ja: "少しだけ温めるとき" } }
+          ]
+        },
+        {
+          name: { ko: "기능", en: "Functions", zhCN: "功能", zhTW: "功能", ja: "機能" },
+          rows: [
+            { k: "강약조절", t: { en: "Power level", zhCN: "火力调节", zhTW: "火力調整", ja: "出力切替" },
+              n: { ko: "출력(강도)을 바꿉니다", en: "Changes the power level", zhCN: "调节输出功率（火力）", zhTW: "調節輸出功率（火力）", ja: "出力（強さ）を変えます" } },
+            { k: "탈취/스팀청소", t: { en: "Deodorize / Steam clean", zhCN: "除味/蒸汽清洁", zhTW: "除味/蒸氣清潔", ja: "脱臭・スチーム洗浄" },
+              n: { ko: "냄새 제거와 내부 청소", en: "Removes odours and cleans the inside", zhCN: "去除异味、清洁内腔", zhTW: "去除異味、清潔內腔", ja: "におい除去と庫内クリーニング" } },
+            { k: "라면", t: { en: "Ramen", zhCN: "拉面", zhTW: "拉麵", ja: "ラーメン" },
+              n: { ko: "라면 조리 전용", en: "Ramen preset", zhCN: "拉面专用", zhTW: "拉麵專用", ja: "ラーメン専用" } },
+            { k: "스마트 해동", t: { en: "Smart defrost", zhCN: "智能解冻", zhTW: "智慧解凍", ja: "スマート解凍" },
+              n: { ko: "고기·생선 자동 해동", en: "Automatic defrost for meat and fish", zhCN: "肉类、鱼类自动解冻", zhTW: "肉類、魚類自動解凍", ja: "肉・魚の自動解凍" } },
+            { k: "즉석밥", t: { en: "Instant rice", zhCN: "即食米饭", zhTW: "即食米飯", ja: "即席ご飯" },
+              n: { ko: "즉석밥 데우기", en: "Heats instant rice", zhCN: "加热即食米饭", zhTW: "加熱即食米飯", ja: "即席ご飯の温め" } },
+            { k: "냉동보관밥", t: { en: "Frozen rice", zhCN: "冷冻米饭", zhTW: "冷凍米飯", ja: "冷凍ご飯" },
+              n: { ko: "냉동밥 데우기", en: "Heats frozen rice", zhCN: "加热冷冻米饭", zhTW: "加熱冷凍米飯", ja: "冷凍ご飯の温め" } }
+          ]
+        },
+        {
+          name: { ko: "다이얼", en: "Dial", zhCN: "旋钮", zhTW: "旋鈕", ja: "ダイヤル" },
+          rows: [
+            { k: "돌리기", t: { en: "Turn", zhCN: "旋转", zhTW: "旋轉", ja: "回す" },
+              n: { ko: "시간을 조절합니다", en: "Adjusts the cooking time", zhCN: "调节时间", zhTW: "調整時間", ja: "時間を調整します" } },
+            { k: "누르기", t: { en: "Press (Start / +30 sec)", zhCN: "按下（开始/+30秒）", zhTW: "按下（開始/+30秒）", ja: "押す（スタート/+30秒）" },
+              n: { ko: "시작 · 누를 때마다 30초 추가", en: "Starts; each press adds 30 sec", zhCN: "开始，每按一次加30秒", zhTW: "開始，每按一次加30秒", ja: "スタート・押すたびに30秒追加" } }
+          ]
+        },
+        {
+          name: { ko: "전원·잠금", en: "Power & lock", zhCN: "电源·锁定", zhTW: "電源·鎖定", ja: "電源・ロック" },
+          rows: [
+            { k: "절전", t: { en: "Energy saver", zhCN: "省电", zhTW: "省電", ja: "省エネ" },
+              n: { ko: "짧게 눌러 화면 끄기", en: "Short press turns the display off", zhCN: "短按关闭屏幕", zhTW: "短按關閉螢幕", ja: "短く押すと画面オフ" } },
+            { k: "잠금 (3초)", t: { en: "Child lock (3 sec)", zhCN: "童锁（长按3秒）", zhTW: "童鎖（長按3秒）", ja: "チャイルドロック（3秒長押し）" },
+              n: { ko: "3초 누르면 버튼 잠금·해제", en: "Hold 3 sec to lock or unlock the buttons", zhCN: "长按3秒锁定/解锁按键", zhTW: "長按3秒鎖定/解鎖按鍵", ja: "3秒長押しでボタンをロック／解除" } },
+            { k: "정지/취소", t: { en: "Stop / Cancel", zhCN: "停止/取消", zhTW: "停止/取消", ja: "停止/取消" },
+              n: { ko: "한 번 멈춤 · 두 번 취소", en: "Once to pause, twice to cancel", zhCN: "按一次暂停，按两次取消", zhTW: "按一次暫停，按兩次取消", ja: "1回で一時停止、2回で取り消し" } }
+          ]
+        }
+      ],
+      warns: [
+        {
+          ko: "금속 그릇, 알루미늄 호일, 금색 테두리 그릇은 넣지 마세요. 불꽃이 튈 수 있습니다.",
+          en: "Never put metal dishes, aluminium foil or gold-rimmed plates inside — they can spark.",
+          zhCN: "请勿放入金属器皿、铝箔纸或带金边的碗盘，可能产生火花。",
+          zhTW: "請勿放入金屬器皿、鋁箔紙或帶金邊的碗盤，可能產生火花。",
+          ja: "金属の器、アルミホイル、金縁の食器は入れないでください。火花が出ることがあります。"
+        },
+        {
+          ko: "달걀, 밀봉된 병·용기는 넣지 마세요. 터질 수 있습니다.",
+          en: "Do not heat whole eggs or sealed bottles and containers — they can burst.",
+          zhCN: "请勿加热整颗鸡蛋或密封的瓶子、容器，可能爆裂。",
+          zhTW: "請勿加熱整顆雞蛋或密封的瓶子、容器，可能爆裂。",
+          ja: "卵（殻付き）や密閉したびん・容器は入れないでください。破裂することがあります。"
+        },
+        {
+          ko: "전자레인지 전용 용기만 사용하세요.",
+          en: "Use microwave-safe containers only.",
+          zhCN: "请只使用微波炉专用容器。",
+          zhTW: "請只使用微波爐專用容器。",
+          ja: "電子レンジ対応の容器だけを使ってください。"
+        },
+        {
+          ko: "액체는 과열로 갑자기 끓어오를 수 있으니 30초씩 나눠 데우세요.",
+          en: "Liquids can suddenly boil over — heat them in 30-second bursts.",
+          zhCN: "加热液体时可能突然沸腾溢出，请以30秒为单位分次加热。",
+          zhTW: "加熱液體時可能突然沸騰溢出，請以30秒為單位分次加熱。",
+          ja: "液体は突然沸騰して吹きこぼれることがあります。30秒ずつ分けて温めてください。"
+        }
+      ]
+    },
+
+    /* ---------------- 2. 세탁건조기 ---------------- */
+    {
+      id: "washer",
+      num: "02",
+      img: "images/washer.jpg",
+      imgPos: "50% 26%",
+      kicker: "LG TROMM",
+      title: { ko: "세탁건조기", en: "Washer & dryer", zhCN: "洗烘一体机", zhTW: "洗脫烘衣機", ja: "洗濯乾燥機" },
+      tag: { ko: "LG 트롬 F9VWTB", en: "LG Tromm F9VWTB", zhCN: "LG Tromm F9VWTB", zhTW: "LG Tromm F9VWTB", ja: "LG Tromm F9VWTB" },
+      alt: {
+        ko: "LG 트롬 세탁건조기 본체와 다이얼·터치 패널",
+        en: "LG Tromm washer-dryer with dial and touch panel",
+        zhCN: "LG Tromm 洗烘一体机与旋钮、触控面板",
+        zhTW: "LG Tromm 洗脫烘衣機與旋鈕、觸控面板",
+        ja: "LG Tromm 洗濯乾燥機本体とダイヤル・タッチパネル"
+      },
+      lede: {
+        ko: "세탁부터 건조까지 한 번에. 다이얼만 돌리면 됩니다.",
+        en: "From washing to drying in one go — just turn the dial.",
+        zhCN: "从洗涤到烘干一次完成，转动旋钮即可。",
+        zhTW: "從洗滌到烘乾一次完成，轉動旋鈕即可。",
+        ja: "洗濯から乾燥まで一度に。ダイヤルを回すだけ。"
+      },
+      steps: [
+        {
+          ko: "`전원` 을 눌러 전원을 켭니다.",
+          en: "Press `전원` (Power) to turn it on.",
+          zhCN: "按 `电源` 开机。",
+          zhTW: "按 `電源` 開機。",
+          ja: "`電源` を押して電源を入れます。"
+        },
+        {
+          ko: "세제 투입구를 열고 세제와 섬유유연제를 넣습니다. (세제칸·유연제칸 표시 확인)",
+          en: "Open the detergent drawer and add detergent and fabric softener (check the compartment labels).",
+          zhCN: "打开洗涤剂盒，放入洗衣液和柔顺剂（请看清洗涤剂格、柔顺剂格）。",
+          zhTW: "打開洗劑盒，放入洗衣精和柔軟精（請看清洗劑格、柔軟精格）。",
+          ja: "洗剤投入口を開け、洗剤と柔軟剤を入れます（洗剤・柔軟剤の区画表示を確認）。"
+        },
+        {
+          ko: "다이얼을 돌려 코스를 고릅니다. 세탁과 건조를 한 번에 하려면 오른쪽 `표준세탁+건조` 를 선택합니다.",
+          en: "Turn the dial to choose a course. To wash and dry in one go, choose `표준세탁+건조` (Wash + Dry) on the right side of the dial.",
+          zhCN: "转动旋钮选择程序。想一次完成洗涤和烘干，请选择右侧的 `标准洗涤+烘干`。",
+          zhTW: "轉動旋鈕選擇程序。想一次完成洗滌和烘乾，請選擇右側的 `標準洗滌+烘乾`。",
+          ja: "ダイヤルを回してコースを選びます。洗濯と乾燥を続けて行うときは、右側の `標準洗濯+乾燥` を選びます。"
+        },
+        {
+          ko: "`▶||` (시작/일시정지)를 누릅니다. 끝난 뒤 문이 잠겨 있으면 잠금이 풀린 다음 여세요.",
+          en: "Press `▶||` (Start / Pause). When the cycle ends, wait for the door lock to release before opening.",
+          zhCN: "按 `▶||`（开始/暂停）。结束后若门还锁着，请等门锁解除后再打开。",
+          zhTW: "按 `▶||`（開始/暫停）。結束後若門還鎖著，請等門鎖解除後再打開。",
+          ja: "`▶||`（スタート／一時停止）を押します。終了後、扉がロックされているときは解除を待ってから開けてください。"
+        }
+      ],
+      quick: [
+        {
+          badge: { ko: "다이얼 왼쪽 · 1번째 칸", en: "Dial left · 1st position", zhCN: "旋钮左侧 · 第1格", zhTW: "旋鈕左側 · 第1格", ja: "ダイヤル左・1番目" },
+          name: { ko: "표준", en: "Standard", zhCN: "标准", zhTW: "標準", ja: "標準" },
+          sub: { ko: "일반 세탁", en: "normal wash", zhCN: "普通洗涤", zhTW: "一般洗滌", ja: "普通洗濯" },
+          desc: {
+            ko: "평소 빨래. 옷 종류를 잘 모르겠으면 이 코스로 돌리면 됩니다.",
+            en: "Everyday laundry. If you are not sure which course to use, use this one.",
+            zhCN: "日常洗涤。不确定选哪个程序时，用这个就好。",
+            zhTW: "日常洗滌。不確定選哪個程序時，用這個就好。",
+            ja: "普段の洗濯。どれを選べばいいか迷ったらこれで。"
+          },
+          flow: {
+            ko: ["전원", "표준", "시작"],
+            en: ["Power", "Standard", "Start"],
+            zhCN: ["电源", "标准", "开始"],
+            zhTW: ["電源", "標準", "開始"],
+            ja: ["電源", "標準", "スタート"]
+          }
+        },
+        {
+          badge: { ko: "다이얼 오른쪽 · 1·2번째 칸", en: "Dial right · 1st & 2nd", zhCN: "旋钮右侧 · 第1、2格", zhTW: "旋鈕右側 · 第1、2格", ja: "ダイヤル右・1・2番目" },
+          name: { ko: "표준세탁+건조 / 표준건조", en: "Wash + Dry / Dry only", zhCN: "标准洗涤+烘干 / 标准烘干", zhTW: "標準洗滌+烘乾 / 標準烘乾", ja: "標準洗濯+乾燥 / 標準乾燥" },
+          sub: { ko: "세탁 후 건조 · 건조만", en: "wash then dry · dry only", zhCN: "洗后烘干 · 只烘干", zhTW: "洗後烘乾 · 只烘乾", ja: "洗って乾燥 · 乾燥のみ" },
+          desc: {
+            ko: "1번째 칸은 세탁 후 바로 건조까지, 2번째 칸은 이미 빨래한 옷을 건조만 합니다.",
+            en: "The 1st position washes and then dries in one cycle; the 2nd only dries laundry that is already washed.",
+            zhCN: "第1格洗完后直接烘干，第2格只烘干已经洗好的衣物。",
+            zhTW: "第1格洗完後直接烘乾，第2格只烘乾已經洗好的衣物。",
+            ja: "1番目は洗濯から続けて乾燥まで、2番目は洗い終わった洗濯物の乾燥のみ。"
+          },
+          flow: {
+            ko: ["전원", "표준세탁+건조", "시작"],
+            en: ["Power", "Wash + Dry", "Start"],
+            zhCN: ["电源", "洗涤+烘干", "开始"],
+            zhTW: ["電源", "洗滌+烘乾", "開始"],
+            ja: ["電源", "洗濯+乾燥", "スタート"]
+          }
+        }
+      ],
+      groups: [
+        {
+          name: { ko: "다이얼 · 왼쪽 (세탁)", en: "Dial · left (wash)", zhCN: "旋钮 · 左侧（洗涤）", zhTW: "旋鈕 · 左側（洗滌）", ja: "ダイヤル・左（洗濯）" },
+          numbered: true,
+          rows: [
+            { k: "표준", t: { en: "Standard", zhCN: "标准", zhTW: "標準", ja: "標準" },
+              n: { ko: "평소 세탁 · 가장 기본", en: "Everyday washing — the default", zhCN: "日常洗涤（最基本）", zhTW: "日常洗滌（最基本）", ja: "普段の洗濯（基本）" } },
+            { k: "이불", t: { en: "Bedding", zhCN: "被子", zhTW: "被毯", ja: "寝具・毛布" },
+              n: { ko: "이불·대형 빨래", en: "Duvets and large items", zhCN: "被子、大件衣物", zhTW: "被子、大型衣物", ja: "布団・大物" } },
+            { k: "스피드워시", t: { en: "Speed wash", zhCN: "快速洗", zhTW: "快洗", ja: "スピード洗い" },
+              n: { ko: "짧고 빠른 세탁 (가벼운 빨래)", en: "Short, quick cycle for light laundry", zhCN: "短时间快速洗涤（少量衣物）", zhTW: "短時間快速洗滌（少量衣物）", ja: "短時間の時短コース（少量の洗濯物）" } },
+            { k: "헹굼+탈수", t: { en: "Rinse + Spin", zhCN: "漂洗+脱水", zhTW: "洗清+脫水", ja: "すすぎ+脱水" },
+              n: { ko: "세제 없이 헹굼과 탈수만", en: "Rinse and spin only, no detergent", zhCN: "不加洗涤剂，只漂洗和脱水", zhTW: "不加洗劑，只洗清和脫水", ja: "洗剤なしですすぎと脱水のみ" } },
+            { k: "알뜰삶음", t: { en: "Eco hot wash", zhCN: "节能煮洗", zhTW: "節能煮洗", ja: "節水煮洗い" },
+              n: { ko: "고온 삶음 세탁 (수건·속옷 등)", en: "High-temperature wash (towels, underwear)", zhCN: "高温煮洗（毛巾、内衣等）", zhTW: "高溫煮洗（毛巾、內衣等）", ja: "高温煮洗い（タオル・下着など）" } }
+          ]
+        },
+        {
+          name: { ko: "다이얼 · 오른쪽 (건조)", en: "Dial · right (dry)", zhCN: "旋钮 · 右侧（烘干）", zhTW: "旋鈕 · 右側（烘衣）", ja: "ダイヤル・右（乾燥）" },
+          numbered: true,
+          rows: [
+            { k: "표준세탁+건조", t: { en: "Wash + Dry", zhCN: "标准洗涤+烘干", zhTW: "標準洗滌+烘乾", ja: "標準洗濯+乾燥" },
+              n: { ko: "세탁 후 이어서 건조까지", en: "Wash, then dry in one cycle", zhCN: "洗涤后接着烘干", zhTW: "洗滌後接著烘乾", ja: "洗濯から続けて乾燥まで" } },
+            { k: "표준건조", t: { en: "Dry only", zhCN: "标准烘干", zhTW: "標準烘衣", ja: "標準乾燥" },
+              n: { ko: "세탁 없이 건조만", en: "Drying only, no wash", zhCN: "只烘干，不洗涤", zhTW: "只烘衣，不洗滌", ja: "洗濯せず乾燥のみ" } },
+            { k: "울/섬세", t: { en: "Wool / Delicate", zhCN: "羊毛/轻柔", zhTW: "羊毛/柔洗", ja: "ウール/デリケート" },
+              n: { ko: "울·니트·섬세한 옷 (건조는 피하세요)", en: "Wool, knits and delicates (do not tumble-dry)", zhCN: "羊毛、针织、精细衣物（请勿烘干）", zhTW: "羊毛、針織、精緻衣物（請勿烘乾）", ja: "ウール・ニット・繊細な衣類（乾燥は避けて）" } },
+            { k: "통살균", t: { en: "Tub clean", zhCN: "筒清洁", zhTW: "槽洗淨", ja: "槽洗浄" },
+              n: { ko: "빨래 없이 통 세척", en: "Cleans the drum, no laundry", zhCN: "不放衣物，清洁内筒", zhTW: "不放衣物，清潔內槽", ja: "洗濯物なしで槽を洗浄" } },
+            { k: "다운로드코스", t: { en: "Download course", zhCN: "下载程序", zhTW: "下載程序", ja: "ダウンロードコース" },
+              n: { ko: "LG ThinQ 앱에서 받은 추가 코스", en: "Extra courses from the LG ThinQ app", zhCN: "从 LG ThinQ 应用下载的追加程序", zhTW: "從 LG ThinQ App 下載的追加程序", ja: "LG ThinQアプリから追加したコース" } }
+          ]
+        },
+        {
+          name: { ko: "세제 투입구", en: "Detergent drawer", zhCN: "洗涤剂盒", zhTW: "洗劑盒", ja: "洗剤投入口" },
+          rows: [
+            { k: "세제", t: { en: "Detergent", zhCN: "洗衣液", zhTW: "洗衣精", ja: "洗剤" },
+              n: { ko: "메인 세제칸", en: "Main wash compartment", zhCN: "主洗格", zhTW: "主洗格", ja: "メイン洗剤区画" } },
+            { k: "섬유유연제", t: { en: "Fabric softener", zhCN: "柔顺剂", zhTW: "柔軟精", ja: "柔軟剤" },
+              n: { ko: "유연제칸 · MAX 선을 넘지 않게", en: "Softener compartment — do not go past the MAX line", zhCN: "柔顺剂格 · 不要超过 MAX 线", zhTW: "柔軟精格 · 不要超過 MAX 線", ja: "柔軟剤区画・MAX線を超えない" } }
+          ]
+        },
+        {
+          name: { ko: "터치 버튼", en: "Touch buttons", zhCN: "触控按键", zhTW: "觸控按鍵", ja: "タッチボタン" },
+          rows: [
+            { k: "전원", t: { en: "Power", zhCN: "电源", zhTW: "電源", ja: "電源" },
+              n: { ko: "전원 켜기·끄기", en: "Turn on / off", zhCN: "开机、关机", zhTW: "開機、關機", ja: "電源オン・オフ" } },
+            { k: "▶|| (시작/일시정지)", t: { en: "Start / Pause", zhCN: "开始/暂停", zhTW: "開始/暫停", ja: "スタート／一時停止" },
+              n: { ko: "시작하거나 잠시 멈춤", en: "Starts or pauses the cycle", zhCN: "开始或暂停", zhTW: "開始或暫停", ja: "スタートまたは一時停止" } },
+            { k: "탈수세기", t: { en: "Spin speed", zhCN: "脱水强度", zhTW: "脫水強度", ja: "脱水強さ" },
+              n: { ko: "탈수 세기를 조절", en: "Adjusts the spin speed", zhCN: "调节脱水转速", zhTW: "調節脫水轉速", ja: "脱水の強さを調整" } },
+            { k: "헹굼횟수 (건조)", t: { en: "Rinse count (Dry)", zhCN: "漂洗次数（烘干）", zhTW: "洗清次數（烘衣）", ja: "すすぎ回数（乾燥）" },
+              n: { ko: "헹굼 횟수 조절 · 건조 단계에서는 건조 설정", en: "Number of rinses; during drying it sets the dry level", zhCN: "调节漂洗次数 · 烘干阶段用于烘干设置", zhTW: "調節洗清次數 · 烘衣階段用於烘衣設定", ja: "すすぎ回数の調整・乾燥時は乾燥設定" } },
+            { k: "물온도 (원격제어)", t: { en: "Water temp (Remote)", zhCN: "水温（远程控制）", zhTW: "水溫（遠端控制）", ja: "水温（リモート）" },
+              n: { ko: "물 온도 조절 · 길게 누르면 원격제어 연결", en: "Water temperature; hold to connect remote control", zhCN: "调节水温 · 长按连接远程控制", zhTW: "調節水溫 · 長按連接遠端控制", ja: "水温の調整・長押しで遠隔操作に接続" } },
+            { k: "버튼잠금 (3초)", t: { en: "Button lock (3 sec)", zhCN: "按键锁（长按3秒）", zhTW: "按鍵鎖（長按3秒）", ja: "ボタンロック（3秒長押し）" },
+              n: { ko: "3초 누르면 잠금·해제", en: "Hold 3 sec to lock or unlock the buttons", zhCN: "长按3秒锁定/解锁按键", zhTW: "長按3秒鎖定/解鎖按鍵", ja: "3秒長押しでロック／解除" } }
+          ]
+        }
+      ],
+      warns: [
+        {
+          ko: "건조가 끝난 직후에는 문과 유리가 매우 뜨겁습니다. 바로 만지지 마세요.",
+          en: "Right after drying, the door and glass are very hot. Do not touch them.",
+          zhCN: "烘干刚结束时，机门和玻璃非常烫，请勿触摸。",
+          zhTW: "烘乾剛結束時，機門和玻璃非常燙，請勿觸摸。",
+          ja: "乾燥直後は扉とガラスが大変熱くなります。すぐに触らないでください。"
+        },
+        {
+          ko: "건조 후 문이 바로 열리지 않을 수 있습니다. 잠금 표시가 사라진 뒤 여세요.",
+          en: "The door may not open straight after drying. Wait until the lock indicator clears.",
+          zhCN: "烘干后机门可能不会马上打开，请等门锁指示消失后再开。",
+          zhTW: "烘乾後機門可能不會馬上打開，請等門鎖指示消失後再開。",
+          ja: "乾燥後、扉がすぐに開かないことがあります。ロック表示が消えてから開けてください。"
+        },
+        {
+          ko: "울·레이스·기능성 의류는 건조하지 말고 `울/섬세` 로 세탁만 하세요.",
+          en: "Do not tumble-dry wool, lace or technical fabrics — wash on `울/섬세` (Wool/Delicate) and hang to dry.",
+          zhCN: "羊毛、蕾丝、功能性面料请勿烘干，请用 `羊毛/轻柔` 洗涤后自然晾干。",
+          zhTW: "羊毛、蕾絲、機能性布料請勿烘乾，請用 `羊毛/柔洗` 洗滌後自然晾乾。",
+          ja: "ウール・レース・機能性素材は乾燥せず、`ウール/デリケート` で洗って自然乾燥してください。"
+        },
+        {
+          ko: "주머니에 동전·볼펜이 없는지 확인하고 지퍼는 잠가 주세요.",
+          en: "Check pockets for coins and pens, and close zippers.",
+          zhCN: "请确认口袋内没有硬币、笔等物品，并拉好拉链。",
+          zhTW: "請確認口袋內沒有硬幣、筆等物品，並拉好拉鍊。",
+          ja: "ポケットに硬貨やペンがないか確認し、ファスナーは閉めてください。"
+        },
+        {
+          ko: "처음 쓰는 옷은 케어라벨(세탁 표시)을 먼저 확인하세요.",
+          en: "Check the care label on any garment you are unsure about.",
+          zhCN: "第一次洗的衣物请先确认洗涤标签。",
+          zhTW: "第一次洗的衣物請先確認洗滌標籤。",
+          ja: "初めて洗う衣類は洗濯表示タグを確認してください。"
+        }
+      ]
+    },
+
+    /* ---------------- 3. 인덕션 ---------------- */
+    {
+      id: "induction",
+      num: "03",
+      img: "images/induction.jpg",
+      imgPos: "50% 62%",
+      kicker: "BORAL",
+      title: { ko: "인덕션", en: "Induction hob", zhCN: "电磁炉", zhTW: "電磁爐", ja: "IHクッキングヒーター" },
+      tag: { ko: "보랄 boral · 2구", en: "boral · 2 burners", zhCN: "boral · 双头", zhTW: "boral · 雙頭", ja: "boral・2口" },
+      alt: {
+        ko: "보랄 2구 인덕션 상판과 좌우 조작 패널",
+        en: "boral two-burner induction hob with left and right control panels",
+        zhCN: "boral 双头电磁炉面板与左右操作区",
+        zhTW: "boral 雙頭電磁爐面板與左右操作區",
+        ja: "boral 2口IHクッキングヒーターの天板と左右の操作部"
+      },
+      lede: {
+        ko: "2구 인덕션. 화구마다 따로 켜고 따로 조절합니다.",
+        en: "Two burners — each one switches on and adjusts on its own.",
+        zhCN: "双头电磁炉，两个炉头可分别开关、分别调节。",
+        zhTW: "雙頭電磁爐，兩個爐頭可分別開關、分別調節。",
+        ja: "2口IH。コンロごとに別々にオン・調整します。"
+      },
+      steps: [
+        {
+          ko: "인덕션 전용 냄비(바닥에 자석이 붙는 것)를 화구 가운데에 올립니다.",
+          en: "Put an induction-ready pan (a magnet sticks to its base) in the centre of the burner.",
+          zhCN: "把电磁炉专用锅（锅底能吸磁铁）放在炉头中央。",
+          zhTW: "把電磁爐專用鍋（鍋底能吸磁鐵）放在爐頭中央。",
+          ja: "IH対応の鍋（底面に磁石が付くもの）をコンロの中央に置きます。"
+        },
+        {
+          ko: "그 화구의 `전원` 을 누릅니다.",
+          en: "Press `전원` (Power) for that burner.",
+          zhCN: "按该炉头的 `电源`。",
+          zhTW: "按該爐頭的 `電源`。",
+          ja: "そのコンロの `電源` を押します。"
+        },
+        {
+          ko: "`파워`(W) 또는 `온도`(°C)를 눌러 모드를 고르고, `+ 조절`·`- 조절` 로 세기를 맞춥니다.",
+          en: "Choose `파워` (W) or `온도` (°C), then set the level with `+ 조절` / `- 조절`.",
+          zhCN: "按 `功率`(W) 或 `溫度`(°C) 选择模式，用 `+ 调节`／`- 调节` 调整火力。",
+          zhTW: "按 `功率`(W) 或 `溫度`(°C) 選擇模式，用 `+ 調節`／`- 調節` 調整火力。",
+          ja: "`火力`(W) または `温度`(°C) を押してモードを選び、`+ 調整`／`- 調整` で強さを合わせます。"
+        },
+        {
+          ko: "필요하면 `타이머` 로 시간을 맞추고, 다 쓰면 반드시 `전원` 을 꺼 주세요.",
+          en: "Use `타이머` (Timer) if you need it, and always press `전원` to switch the burner off when you finish.",
+          zhCN: "需要时用 `定时` 设定时间，使用完毕请务必按 `电源` 关闭。",
+          zhTW: "需要時用 `定時` 設定時間，使用完畢請務必按 `電源` 關閉。",
+          ja: "必要なら `タイマー` を設定し、使い終わったら必ず `電源` を切ってください。"
+        }
+      ],
+      groups: [
+        {
+          name: { ko: "화구 패널 (왼쪽·오른쪽 동일)", en: "Burner panel (left and right are the same)", zhCN: "炉头面板（左右相同）", zhTW: "爐頭面板（左右相同）", ja: "コンロパネル（左右同じ）" },
+          rows: [
+            { k: "전원", t: { en: "Power", zhCN: "电源", zhTW: "電源", ja: "電源" },
+              n: { ko: "그 화구를 켜고 끕니다", en: "Turns that burner on / off", zhCN: "开关该炉头", zhTW: "開關該爐頭", ja: "そのコンロのオン・オフ" } },
+            { k: "파워 (W)", t: { en: "Power (W)", zhCN: "功率 (W)", zhTW: "功率 (W)", ja: "火力 (W)" },
+              n: { ko: "출력(W)으로 세기를 조절", en: "Set the heat in watts", zhCN: "以功率(W)调节火力", zhTW: "以功率(W)調節火力", ja: "出力(W)で強さを調整" } },
+            { k: "온도 (°C)", t: { en: "Temperature (°C)", zhCN: "温度 (°C)", zhTW: "溫度 (°C)", ja: "温度 (°C)" },
+              n: { ko: "온도(°C)로 세기를 조절", en: "Set the heat by temperature", zhCN: "以温度(°C)调节火力", zhTW: "以溫度(°C)調節火力", ja: "温度(°C)で強さを調整" } },
+            { k: "+ 조절", t: { en: "+ (increase)", zhCN: "+（调高）", zhTW: "+（調高）", ja: "+（強く）" },
+              n: { ko: "세기를 올립니다", en: "Increase the heat", zhCN: "调高火力", zhTW: "調高火力", ja: "強くします" } },
+            { k: "- 조절", t: { en: "− (decrease)", zhCN: "−（调低）", zhTW: "−（調低）", ja: "−（弱く）" },
+              n: { ko: "세기를 내립니다", en: "Decrease the heat", zhCN: "调低火力", zhTW: "調低火力", ja: "弱くします" } },
+            { k: "타이머", t: { en: "Timer", zhCN: "定时", zhTW: "定時", ja: "タイマー" },
+              n: { ko: "설정한 시간이 지나면 자동으로 꺼짐", en: "Switches off automatically after the set time", zhCN: "设定时间到后自动关闭", zhTW: "設定時間到後自動關閉", ja: "設定時間が来ると自動でオフ" } },
+            { k: "잠금 (3초)", t: { en: "Lock (3 sec)", zhCN: "童锁（长按3秒）", zhTW: "童鎖（長按3秒）", ja: "ロック（3秒長押し）" },
+              n: { ko: "`W`·`C` 표시 위를 3초 눌러 잠금·해제", en: "Hold the `W`·`C` area for 3 sec to lock or unlock", zhCN: "长按 `W`·`C` 显示区3秒锁定／解锁", zhTW: "長按 `W`·`C` 顯示區3秒鎖定／解鎖", ja: "`W`・`C` 表示の上を3秒長押しでロック／解除" } }
+          ]
+        }
+      ],
+      warns: [
+        {
+          ko: "인덕션 전용 용기만 작동합니다. 바닥에 자석이 붙지 않는 냄비는 가열되지 않습니다.",
+          en: "Only induction-ready cookware works — a pan that a magnet does not stick to will not heat.",
+          zhCN: "只有电磁炉专用锅具才能加热，锅底吸不住磁铁的锅不会加热。",
+          zhTW: "只有電磁爐專用鍋具才能加熱，鍋底吸不住磁鐵的鍋不會加熱。",
+          ja: "IH対応の鍋だけが加熱されます。底面に磁石が付かない鍋は温まりません。"
+        },
+        {
+          ko: "사용 후 상판이 뜨겁습니다. 식은 뒤에 닦고, 손을 대지 마세요.",
+          en: "The surface stays hot after use. Do not touch it, and wipe it only once it has cooled.",
+          zhCN: "使用后面板仍然很烫，请勿触摸，待冷却后再清洁。",
+          zhTW: "使用後面板仍然很燙，請勿觸摸，待冷卻後再清潔。",
+          ja: "使用後は天板が熱くなっています。触らず、冷めてから拭いてください。"
+        },
+        {
+          ko: "다 쓰면 반드시 `전원` 을 꺼 주세요.",
+          en: "Always switch the burner off with `전원` when you finish.",
+          zhCN: "使用完毕请务必按 `电源` 关闭。",
+          zhTW: "使用完畢請務必按 `電源` 關閉。",
+          ja: "使い終わったら必ず `電源` を切ってください。"
+        },
+        {
+          ko: "상판 위에 금속 수저·호일·수건을 올리지 마세요.",
+          en: "Do not leave metal utensils, foil or cloth on the hob.",
+          zhCN: "请勿在面板上放置金属餐具、铝箔或抹布。",
+          zhTW: "請勿在面板上放置金屬餐具、鋁箔或抹布。",
+          ja: "天板の上に金属の食器・アルミホイル・布を置かないでください。"
+        }
+      ]
+    }
+  ];
+
+  /* ============================================================
+     3. 언어·보기 상태
+     ============================================================ */
+  var LANGS = ["ko", "en", "zhCN", "zhTW", "ja"];
+  var HTML_LANG = { ko: "ko", en: "en", zhCN: "zh-CN", zhTW: "zh-TW", ja: "ja" };
+  var lang = "ko";
+  var view = "all";
+
+  function pick(obj, l) {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    return obj[l] || obj.en || obj.ko || "";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function fmt(s) {
+    /* `...` → <code> */
+    return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  function store(key, val) {
+    try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); }
+    catch (e) { return null; }
+  }
+
+  function detectLang() {
+    var saved = store("bobaeGuideLang");
+    if (saved && LANGS.indexOf(saved) >= 0) return saved;
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase();
+      if (t.indexOf("ko") === 0) return "ko";
+      if (t.indexOf("ja") === 0) return "ja";
+      if (t.indexOf("zh") === 0) {
+        if (/hant|tw|hk|mo/.test(t)) return "zhTW";
+        return "zhCN";
+      }
+      if (t.indexOf("en") === 0) return "en";
+    }
+    return "en";
+  }
+
+  function viewFromUrl() {
+    var q = "";
+    try { q = new URLSearchParams(location.search).get("item") || ""; } catch (e) {}
+    var h = (location.hash || "").replace(/^#/, "");
+    var cand = (q || h || "").toLowerCase();
+    if (cand === "washer" || cand === "washerdryer" || cand === "dryer") return "washer";
+    if (cand === "microwave" || cand === "oven") return "microwave";
+    if (cand === "induction" || cand === "hob" || cand === "stove") return "induction";
+    return "all";
+  }
+
+  /* ============================================================
+     4. 렌더
+     ============================================================ */
+  function renderTabs() {
+    var el = document.getElementById("tabs");
+    var list = [{ id: "all", name: UI[lang].all }].concat(
+      ITEMS.map(function (it) { return { id: it.id, name: pick(it.title, lang) }; })
+    );
+    el.innerHTML = list.map(function (t) {
+      return '<button type="button" data-view="' + t.id + '" aria-current="' +
+        (view === t.id ? "true" : "false") + '">' + esc(t.name) + "</button>";
+    }).join("");
+    /* 넘칠 때만 활성 탭을 가운데로 (페이지 세로 스크롤은 건드리지 않음) */
+    var act = el.querySelector('[aria-current="true"]');
+    if (act && el.scrollWidth > el.clientWidth) {
+      var ar = act.getBoundingClientRect(), er = el.getBoundingClientRect();
+      el.scrollLeft += (ar.left - er.left) - (el.clientWidth - ar.width) / 2;
+    }
+  }
+
+  function renderItem(it) {
+    var u = UI[lang];
+    var h = '<article class="card" id="' + it.id + '">';
+
+    h += '<div class="media"><img src="' + it.img + '" alt="' + esc(pick(it.alt, lang)) +
+      '" loading="lazy" decoding="async" style="object-position:' + it.imgPos + '">' +
+      '<span class="num">' + it.num + ' · ' + esc(u.floorsShort) + "</span></div>";
+
+    h += '<div class="body">';
+    h += '<div class="kicker">' + esc(it.kicker) + "</div>";
+    h += "<h2>" + esc(pick(it.title, lang)) + "</h2>";
+    h += '<span class="model">' + esc(pick(it.tag, lang)) + "</span>";
+    h += '<p class="lede">' + esc(pick(it.lede, lang)) + "</p>";
+
+    /* 사용 순서 */
+    h += "<h3>" + esc(u.steps) + "</h3><ol class=\"steps\">";
+    it.steps.forEach(function (s, i) {
+      h += '<li><span class="n">' + (i + 1) + "</span><p>" + fmt(pick(s, lang)) + "</p></li>";
+    });
+    h += "</ol>";
+
+    /* 빠른 시작 (세탁건조기) */
+    if (it.quick) {
+      h += '<h3>' + esc(u.quick) + "</h3><div class=\"quick\">";
+      it.quick.forEach(function (q, i) {
+        var flow = q.flow[lang] || q.flow.en;
+        h += '<div class="qcard' + (i === 1 ? " hi2" : "") + '">';
+        h += '<span class="qbadge">' + esc(pick(q.badge, lang)) + "</span>";
+        h += '<p class="qname">' + esc(pick(q.name, lang)) + "<span>" + esc(pick(q.sub, lang)) + "</span></p>";
+        h += '<p class="qdesc">' + esc(pick(q.desc, lang)) + "</p>";
+        h += '<div class="qflow">' + flow.map(function (f) { return "<b>" + esc(f) + "</b>"; }).join('<i aria-hidden="true">›</i>') + "</div>";
+        h += "</div>";
+      });
+      h += "</div>";
+    }
+
+    /* 버튼 표 */
+    h += "<h3>" + esc(u.buttons) + "</h3>";
+    it.groups.forEach(function (g) {
+      h += '<div class="grp"><h4>' + esc(pick(g.name, lang)) + "</h4>";
+      g.rows.forEach(function (r, i) {
+        var left = "";
+        if (g.numbered) left += '<span class="pos">' + (i + 1) + "</span>";
+        if (lang !== "ko") left += '<span class="k">' + esc(r.k) + "</span>";
+
+        var tx;
+        if (lang === "ko") {
+          tx = "<b>" + esc(r.k) + "</b>";
+        } else {
+          tx = "<b>" + esc(r.t[lang] || r.t.en) + "</b>";
+        }
+        tx += "<i>" + fmt(pick(r.n, lang)) + "</i>";
+        h += '<div class="brow"><span class="left">' + left + '</span><span class="tx">' + tx + "</span></div>";
+      });
+      h += "</div>";
+    });
+
+    /* 주의사항 */
+    h += '<div class="warn"><h5><span class="ic" aria-hidden="true">!</span>' + esc(u.warn) + "</h5><ul>";
+    it.warns.forEach(function (w) { h += "<li>" + fmt(pick(w, lang)) + "</li>"; });
+    h += "</ul></div>";
+
+    h += "</div></article>";
+    return h;
+  }
+
+  function render() {
+    var u = UI[lang];
+    document.documentElement.lang = HTML_LANG[lang];
+    document.getElementById("floors").lastElementChild.textContent = u.floors;
+
+    Array.prototype.forEach.call(document.querySelectorAll("#langs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+
+    renderTabs();
+
+    var app = document.getElementById("app");
+    var list = view === "all" ? ITEMS : ITEMS.filter(function (it) { return it.id === view; });
+    app.innerHTML = list.map(renderItem).join("");
+
+    var f = document.getElementById("foot");
+    f.innerHTML = '<div class="fname">BOBAE STAY · BOBAE HOUSE</div>' + esc(u.contact);
+  }
+
+  function setView(next, updateUrl) {
+    if (next !== "all" && !ITEMS.some(function (it) { return it.id === next; })) next = "all";
+    view = next;
+    render();
+    if (updateUrl && window.history && history.replaceState) {
+      var base = location.pathname + location.search.replace(/([?&])item=[^&]*&?/g, "$1").replace(/[?&]$/, "");
+      try {
+        history.replaceState(null, "", base + (next === "all" ? "" : "#" + next));
+      } catch (e) {}
+    }
+    if (next !== "all") window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  /* ============================================================
+     5. 이벤트
+     ============================================================ */
+  document.getElementById("langs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-lang]");
+    if (!b) return;
+    lang = b.getAttribute("data-lang");
+    store("bobaeGuideLang", lang);
+    render();
+  });
+
+  document.getElementById("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-view]");
+    if (!b) return;
+    setView(b.getAttribute("data-view"), true);
+  });
+
+  window.addEventListener("hashchange", function () {
+    var v = viewFromUrl();
+    if (v !== view) setView(v, false);
+  });
+
+  /* 시작 */
+  lang = detectLang();
+  view = viewFromUrl();
+  render();
+})();
+</script>
+</body>
+</html>
