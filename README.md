@@ -1,5 +1,7 @@
 # 보배스테이 · 가전제품 안내 페이지 (2F · 3F 공용)
 
+**라이브 주소: https://bobaestay.github.io/bobaestay-guide/** (GitHub Pages · 공개)
+
 숙소 게스트용 **가전 3종 다국어 안내 웹페이지**입니다. QR코드로 바로 열도록 만들었습니다.
 2층 보배하우스와 3층 보배스테이의 가전이 동일해 **공용 안내**로 표기했습니다.
 
@@ -16,8 +18,10 @@ bobaestay-guide/
 │   ├─ microwave.jpg              ← 전자레인지 사진
 │   ├─ washer.jpg                 ← 세탁건조기 사진
 │   └─ induction.jpg              ← 인덕션 사진
-├─ preview/                       ← 휴대폰(390px) 렌더 확인 스크린샷
 └─ README.md
+```
+
+(`preview/` 는 로컬 확인용 스크린샷이라 저장소에는 올리지 않습니다. `.gitignore` 처리)
 ```
 
 ## 이미지 교체
@@ -68,4 +72,13 @@ python3 -m http.server 8080
 
 ## 배포
 
-GitHub Pages 공개 배포는 **승인 후** 진행합니다 (아직 저장소를 만들지 않았습니다).
+- 저장소: https://github.com/bobaestay/bobaestay-guide (public)
+- 호스팅: GitHub Pages — `main` 브랜치 `/` 루트 (legacy build)
+- 라이브: https://bobaestay.github.io/bobaestay-guide/
+- 수정 반영: `main` 에 푸시하면 1분 안에 자동 반영됩니다.
+
+## QR 스티커 (인쇄물)
+
+가전 3종 전용 QR 스티커 A4 PDF는 `downloads/가전제품-QR-안내스티커-2026-12-09.pdf`
+(제작 스크립트: `work/qr-stickers/`, 400dpi → A4 1페이지, 점선 재단 3장)입니다.
+QR은 위 라이브 주소의 `?item=` 링크를 담고 있습니다.
